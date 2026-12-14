@@ -39,6 +39,17 @@ class AutomationAccessTest {
     }
 
     @Test
+    fun pluginAuthorizationIsActionScopedAndRevocable() {
+        AutomationAccess.rotate(context)
+        val proof = TaskerProtocol.sign(context, TaskerOperation.FLOATING_ON)
+        assertNotNull(proof)
+        assertTrue(TaskerProtocol.verify(context, TaskerOperation.FLOATING_ON, proof))
+        assertFalse(TaskerProtocol.verify(context, TaskerOperation.AUTO_ON, proof))
+        AutomationAccess.rotate(context)
+        assertFalse(TaskerProtocol.verify(context, TaskerOperation.FLOATING_ON, proof))
+    }
+
+    @Test
     fun authorizationRequiresExactCurrentToken() {
         val first = AutomationAccess.rotate(context)
         assertEquals(64, first.length)

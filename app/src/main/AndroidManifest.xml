@@ -78,9 +78,24 @@
             android:taskAffinity=""
             android:theme="@style/Theme.MusicRecognizer.Translucent" />
 
+        <activity
+            android:name=".automation.TaskerConfigActivity"
+            android:label="@string/automation_tasker_title"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <receiver
             android:name=".automation.AutomationCommandReceiver"
-            android:exported="true" />
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" />
+            </intent-filter>
+        </receiver>
 
         <service
             android:name=".feature.recognition.service.RecognitionControlService"

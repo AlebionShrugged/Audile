@@ -5,6 +5,29 @@ Keep it private: possession authorizes the commands below. Disable and re-enable
 to rotate it. The token is not part of Audile backups. Disabling access revokes
 future commands; it does not stop an already running recognition session.
 
+## Native Tasker action (preferred)
+
+1. Enable **External automation** in Audile once. You do not need to paste the token into Tasker.
+2. In Tasker add an action: **Plugin → Audile action**. Open Configuration.
+3. Choose the operation and confirm the authorization prompt. Save the action.
+4. Set a non-zero Tasker timeout for completion/error reporting and status variables.
+
+The plugin uses the standard Locale action protocol and the existing permission flow.
+Each configuration contains an action-scoped authorization, not the master token.
+Keep exported tasks private or remove and recreate the plugin action after sharing.
+Disabling or rotating the Audile token invalidates existing configurations.
+Get status returns `%audile_floating`, `%audile_notification`, and `%audile_auto`
+as true/false strings when the host requests synchronous execution.
+Success for a start action means a launch was requested, not that the OS
+allowed capture or that recognition completed. Background activity starts may be
+blocked by Android; permission and projection prompts remain intact.
+
+This plugin is not yet device-validated. It implements the broadcast form of the
+Locale protocol without an additional dependency; event and condition plugins
+are not included.
+
+## Direct intent API (optional)
+
 Tasker: add **Send Intent**, enter an action from the table, set Package to
 `com.mrsep.musicrecognizer` (or `com.mrsep.musicrecognizer.debug` for a debug APK),
 set Class as specified below, and add Extra `token:YOUR_PRIVATE_TOKEN`. Store the
