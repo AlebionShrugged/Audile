@@ -36,6 +36,8 @@ class AutomationCommandActivity : ComponentActivity() {
                 RecognitionControlActivity.startRecognitionWithPermissionRequestIntent(this, AudioCaptureMode.Microphone)
             AutomationAccess.PREFIX + "RECOGNIZE_DEVICE" ->
                 RecognitionControlActivity.startRecognitionWithPermissionRequestIntent(this, AudioCaptureMode.Device)
+            AutomationAccess.PREFIX + "NOTIFICATION_ON" ->
+                RecognitionControlActivity.enableNotificationIntent(this)
             AutomationAccess.PREFIX + "FLOATING_ON" ->
                 RecognitionControlActivity.showFloatingButtonIntent(this)
             AutomationAccess.PREFIX + "AUTO_ON" ->

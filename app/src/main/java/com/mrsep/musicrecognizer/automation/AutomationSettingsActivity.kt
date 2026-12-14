@@ -57,7 +57,7 @@ class AutomationSettingsActivity : ComponentActivity() {
         clip.description.extras = PersistableBundle().apply {
             putBoolean("android.content.extra.IS_SENSITIVE", true)
         }
-        getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(clip)
         Toast.makeText(this, StringsR.string.automation_token_copied, Toast.LENGTH_SHORT).show()
     }
 }

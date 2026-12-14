@@ -18,6 +18,8 @@ All actions begin with `com.mrsep.musicrecognizer.automation.`.
 | RECOGNIZE | Activity | Recognize using Audile's configured source |
 | RECOGNIZE_MIC | Activity | Recognize microphone audio |
 | RECOGNIZE_DEVICE | Activity | Recognize device audio |
+| NOTIFICATION_ON | Activity | Enable persistent recognition notification |
+| NOTIFICATION_OFF | Broadcast Receiver | Disable persistent notification and floating button; do not cancel an active recognition |
 | FLOATING_ON | Activity | Enable floating recognition button and required notification |
 | AUTO_ON | Activity | Start continuous recognition if not running |
 | FLOATING_OFF | Broadcast Receiver | Hide floating button without disabling notification |
@@ -45,7 +47,7 @@ is sent in this initial implementation.
 
 - Clean install: commands with absent, wrong or malformed token have no effect.
 - Enable, copy token, execute each command; disable/re-enable and verify old token fails.
-- Repeated FLOATING_ON/OFF and AUTO_ON/OFF; verify notification remains after hiding.
+- Repeated NOTIFICATION_ON/OFF and FLOATING_ON/OFF and AUTO_ON/OFF; verify notification remains after hiding.
 - Cancel one-shot recognition while listening; verify no new service starts.
 - Deny microphone, notification, overlay or projection permission; verify no bypass.
 - Test activity launches from Tasker in foreground and background on Android 16.

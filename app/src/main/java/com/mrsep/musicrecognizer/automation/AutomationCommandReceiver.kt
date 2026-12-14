@@ -39,6 +39,12 @@ class AutomationCommandReceiver : BroadcastReceiver() {
             try {
                 val extras = withTimeout(7_000) {
                     when (action) {
+                        AutomationAccess.PREFIX + "NOTIFICATION_OFF" -> {
+                            preferencesRepository.setFloatingButtonEnabled(false)
+                            preferencesRepository.setNotificationServiceEnabled(false)
+                            RecognitionControlService.stopHoldMode(context)
+                            Bundle()
+                        }
                         AutomationAccess.PREFIX + "FLOATING_OFF" -> {
                             preferencesRepository.setFloatingButtonEnabled(false)
                             Bundle()
