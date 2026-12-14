@@ -26,7 +26,8 @@ class TaskerConfigActivity : ComponentActivity() {
             return
         }
         val operations = TaskerOperation.entries
-        var selected = operations.indexOf(TaskerProtocol.previousOperation(intent)).coerceAtLeast(0)
+        val previous = TaskerProtocol.previousOperation(intent)
+        var selected = operations.indexOfFirst { it == previous }.coerceAtLeast(0)
         AlertDialog.Builder(this)
             .setTitle(StringsR.string.automation_tasker_choose)
             .setSingleChoiceItems(operations.map { getString(it.title) }.toTypedArray(), selected) { _, which ->

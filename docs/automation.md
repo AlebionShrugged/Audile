@@ -1,6 +1,6 @@
 # External automation (experimental)
 
-In Audile settings, open **External automation**, then enable and copy the token.
+In Audile settings, open **External automation**, then enable automation. Copy the token only if using the direct intent API.
 Keep it private: possession authorizes the commands below. Disable and re-enable
 to rotate it. The token is not part of Audile backups. Disabling access revokes
 future commands; it does not stop an already running recognition session.

@@ -28,7 +28,7 @@ class AutomationSettingsActivity : ComponentActivity() {
 
         if (token == null) {
             dialog.setPositiveButton(StringsR.string.automation_enable) { _, _ ->
-                update { copyToken(AutomationAccess.rotate(this)) }
+                update { AutomationAccess.rotate(this) }
             }
         } else {
             dialog.setPositiveButton(StringsR.string.automation_copy) { _, _ ->
