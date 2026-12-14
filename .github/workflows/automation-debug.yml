@@ -2,6 +2,8 @@ name: Automation debug APK
 on:
   push:
     branches: [feature/automation-api]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read
