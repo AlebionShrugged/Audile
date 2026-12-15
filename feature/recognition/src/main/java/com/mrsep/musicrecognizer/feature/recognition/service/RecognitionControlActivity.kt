@@ -173,6 +173,7 @@ class RecognitionControlActivity : ComponentActivity() {
                 ACTION_LAUNCH_RECOGNITION,
                 ACTION_RETRY_RECOGNITION,
                 TileService.ACTION_QS_TILE_PREFERENCES,
+                ACTION_ENABLE_NOTIFICATION,
                 ACTION_SHOW_FLOATING_BUTTON -> {
                     checkAndRequestPermissions(action)
                 }
@@ -265,6 +266,13 @@ class RecognitionControlActivity : ComponentActivity() {
         ACTION_LAUNCH_RECOGNITION,
         ACTION_RETRY_RECOGNITION -> {
             onLaunchRecognition()
+        }
+        ACTION_ENABLE_NOTIFICATION -> {
+            lifecycleScope.launch {
+                preferencesRepository.setNotificationServiceEnabled(true)
+                RecognitionControlService.startHoldMode(this@RecognitionControlActivity, false)
+                finish()
+            }
         }
         ACTION_SHOW_FLOATING_BUTTON -> {
             lifecycleScope.launch { onShowFloatingButton() }
@@ -488,6 +496,7 @@ class RecognitionControlActivity : ComponentActivity() {
     companion object {
         private const val ACTION_LAUNCH_RECOGNITION = "com.mrsep.musicrecognizer.control_activity.action.launch_recognition"
         private const val ACTION_RETRY_RECOGNITION = "com.mrsep.musicrecognizer.control_activity.action.retry_recognition"
+        private const val ACTION_ENABLE_NOTIFICATION = "com.mrsep.musicrecognizer.control_activity.action.enable_notification"
         private const val ACTION_SHOW_FLOATING_BUTTON = "com.mrsep.musicrecognizer.control_activity.action.show_floating_button"
         private const val ACTION_START_AUTO_RECOGNITION = "com.mrsep.musicrecognizer.control_activity.action.start_auto_recognition"
         private const val KEY_INTENT_HANDLED = "key_intent_handled"
@@ -548,6 +557,12 @@ class RecognitionControlActivity : ComponentActivity() {
                 intent,
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
+        }
+
+        fun enableNotificationIntent(context: Context): Intent {
+            return Intent(context, RecognitionControlActivity::class.java)
+                .setAction(ACTION_ENABLE_NOTIFICATION)
+                .addFlags(FLAG_ACTIVITY_NEW_TASK)
         }
 
         fun showFloatingButtonIntent(context: Context): Intent {

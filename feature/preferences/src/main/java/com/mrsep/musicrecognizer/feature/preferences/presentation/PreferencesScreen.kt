@@ -305,6 +305,18 @@ internal fun PreferencesScreen(
                     HorizontalDivider(modifier = Modifier.alpha(0.2f))
                     Spacer(Modifier.height(16.dp))
                     PreferenceGroup(title = stringResource(StringsR.string.pref_group_misc)) {
+                        PreferenceClickableItem(
+                            title = stringResource(StringsR.string.automation_title),
+                            subtitle = stringResource(StringsR.string.automation_subtitle),
+                            onItemClick = {
+                                context.startActivity(
+                                    Intent().setClassName(
+                                        context.packageName,
+                                        "com.mrsep.musicrecognizer.automation.AutomationSettingsActivity"
+                                    )
+                                )
+                            }
+                        )
                         val vibratorAvailable = remember {
                             context.getDefaultVibrator().hasVibrator()
                         }

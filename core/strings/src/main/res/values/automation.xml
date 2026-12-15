@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="automation_title">External automation</string>
+    <string name="automation_subtitle">Control recognition from Tasker and other automation apps</string>
+    <string name="automation_disabled">Disabled. Generate a private access token to allow automation. Any app with the token can control recognition, including starting microphone capture. Share it only with trusted automation apps.</string>
+    <string name="automation_enabled">Enabled. Configure Audile directly in Tasker, or copy the access token for the optional direct intent API. Rotating or disabling the token invalidates existing tasks. Android permission prompts and background launch restrictions still apply.</string>
+    <string name="automation_enable">Enable</string>
+    <string name="automation_copy">Copy token</string>
+    <string name="automation_disable">Disable</string>
+    <string name="automation_token_copied">Automation token copied</string>
+    <string name="automation_storage_error">Could not update automation settings</string>
+    <string name="automation_tasker_title">Audile action</string>
+    <string name="automation_tasker_choose">Choose an action</string>
+    <string name="automation_tasker_consent">Allow this automation host to run the selected action. A saved task contains a reusable authorization for that action; do not share an unredacted task. Disabling external automation revokes its access.</string>
+    <string name="automation_tasker_invalid">Authorization missing or revoked. Enable external automation and configure the action again.</string>
+    <string name="automation_tasker_failed">Audile could not dispatch the requested action.</string>
+    <string name="automation_tasker_recognize">Recognize (default source)</string>
+    <string name="automation_tasker_mic">Recognize microphone audio</string>
+    <string name="automation_tasker_device">Recognize device audio</string>
+    <string name="automation_tasker_floating_on">Show floating button</string>
+    <string name="automation_tasker_floating_off">Hide floating button</string>
+    <string name="automation_tasker_auto_on">Start continuous recognition</string>
+    <string name="automation_tasker_auto_off">Stop continuous recognition</string>
+    <string name="automation_tasker_notification_on">Enable recognition notification</string>
+    <string name="automation_tasker_notification_off">Disable recognition notification</string>
+    <string name="automation_tasker_cancel">Cancel recognition</string>
+    <string name="automation_tasker_status">Get status</string>
+</resources>
